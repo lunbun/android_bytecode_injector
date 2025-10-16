@@ -9,7 +9,7 @@ Clone the repository and publish it to your local Maven package repository.
 
 Add the plugin as a dependency in buildscript (e.g. Kotlin DSL):
 
-```
+```kotlin
 buildscript {
     repositories {
         mavenLocal()
@@ -24,7 +24,7 @@ Apply the plugin to the targeted projects.
 
 For example, to apply the plugin to all sibling projects of the current project:
 
-```
+```kotlin
 rootProject.childProjects.forEach { (_, childProject) ->
     childProject.apply<io.github.lunbun.androidbytecodeinjector.AndroidBytecodeInjectorPlugin>()
     val androidBytecodeInjector = childProject.extensions["androidBytecodeInjector"] as io.github.lunbun.androidbytecodeinjector.AndroidBytecodeInjectorExtension
@@ -43,7 +43,7 @@ The plugin's API is intended to be similar to
 Add your desired bytecode injections into the plugin's config in your Gradle build script.
 For example,
 
-```
+```kotlin
 androidBytecodeInjector.config {
     // Replaces the target method
     overwrite {
